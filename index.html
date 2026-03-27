@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Truth or Dare 🍾</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>🍾 Truth or Dare Game</h1>
+
+<!-- STEP 1: ENTER PLAYERS -->
+<div class="section" id="setup">
+    <h2>Enter Player Names</h2>
+    <input type="text" id="playerInput" placeholder="Enter name">
+    <button onclick="addPlayer()">Add</button>
+
+    <p id="playersList"></p>
+
+    <button onclick="startSpin()">Start Game</button>
+</div>
+
+<!-- STEP 2: SPIN BOTTLE -->
+<div class="section hidden" id="spinSection">
+    <h2>Spin the Bottle 🍾</h2>
+    <div id="bottle">🍾</div>
+    <br>
+    <button class="spin" onclick="spinBottle()">Spin</button>
+    <h3 id="selectedPlayer"></h3>
+</div>
+
+<!-- STEP 3: GAME -->
+<div class="section hidden" id="gameSection">
+    <h2 id="playerTurn"></h2>
+
+    <p id="question">Choose Truth or Dare</p>
+
+    <button class="truth" onclick="getTruth()">Truth</button>
+    <button class="dare" onclick="getDare()">Dare</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

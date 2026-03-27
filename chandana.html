@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Truth or Dare 🍾</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+}
+
+/* Sections */
+.section {
+    margin-top: 50px;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.truth { background: green; color: white; }
+.dare { background: red; color: white; }
+.spin { background: purple; color: white; }
+
+/* Bottle */
+#bottle {
+    font-size: 60px;
+    transition: transform 1s ease-out;
+}
+
+/* Hide sections */
+.hidden {
+    display: none;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🍾 Truth or Dare Game</h1>
+
+<!-- STEP 1: ENTER PLAYERS -->
+<div class="section" id="setup">
+    <h2>Enter Player Names</h2>
+    <input type="text" id="playerInput" placeholder="Enter name">
+    <button onclick="addPlayer()">Add</button>
+
+    <p id="playersList"></p>
+
+    <button onclick="startSpin()">Start Game</button>
+</div>
+
+<!-- STEP 2: SPIN BOTTLE -->
+<div class="section hidden" id="spinSection">
+    <h2>Spin the Bottle 🍾</h2>
+    <div id="bottle">🍾</div>
+    <br>
+    <button class="spin" onclick="spinBottle()">Spin</button>
+    <h3 id="selectedPlayer"></h3>
+</div>
+
+<!-- STEP 3: GAME -->
+<div class="section hidden" id="gameSection">
+    <h2 id="playerTurn"></h2>
+
+    <p id="question">Choose Truth or Dare</p>
+
+    <button class="truth" onclick="getTruth()">Truth</button>
+    <button class="dare" onclick="getDare()">Dare</button>
+</div>
+
+<script>
+let players = [];
+let currentPlayer = "";
+
+// Add player
+function addPlayer() {
+    let input = document.getElementById("playerInput");
+    let name = input.value.trim();
+
+    if (name !== "") {
+        players.push(name);
+        input.value = "";
+        document.getElementById("playersList").innerText = players.join(", ");
+    }
+}
+
+// Move to spin section
+function startSpin() {
+    if (players.length < 2) {
+        alert("Add at least 2 players!");
+        return;
+    }
+
+    document.getElementById("setup").classList.add("hidden");
+    document.getElementById("spinSection").classList.remove("hidden");
+}
+
+// Spin bottle
+function spinBottle() {
+    let bottle = document.getElementById("bottle");
+
+    let deg = Math.floor(Math.random() * 360) + 720;
+    bottle.style.transform = "rotate(" + deg + "deg)";
+
+    let randomIndex = Math.floor(Math.random() * players.length);
+    currentPlayer = players[randomIndex];
+
+    setTimeout(() => {
+        document.getElementById("selectedPlayer").innerText =
+            "👉 " + currentPlayer + " is selected!";
+
+        document.getElementById("spinSection").classList.add("hidden");
+        document.getElementById("gameSection").classList.remove("hidden");
+
+        document.getElementById("playerTurn").innerText =
+            currentPlayer + "'s Turn!";
+    }, 1000);
+}
+
+// Truth & Dare
+const truths = [
+    "What is your biggest fear?",
+    "Have you ever lied to your best friend?",
+    "Who do you like secretly?",
+    "What is your most embarrassing moment?",
+    "What is your biggest regret?"
+];
+
+const dares = [
+    "Dance for 30 seconds!",
+    "Sing a song loudly!",
+    "Do 10 pushups!",
+    "Act like a monkey for 1 minute!",
+    "Talk in a funny voice for 2 minutes!"
+];
+
+function getTruth() {
+    let r = Math.floor(Math.random() * truths.length);
+    document.getElementById("question").innerText = truths[r];
+}
+
+function getDare() {
+    let r = Math.floor(Math.random() * dares.length);
+    document.getElementById("question").innerText = dares[r];
+}
+</script>
+
+</body>
+</html>
